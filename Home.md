@@ -1,1 +1,1 @@
-Welcome to the build-template.java wiki!
+[[How to Release|HowToRelease]]
