@@ -106,3 +106,20 @@ Here are the steps to close the release branch:
 git push origin release/0.1
 git flow release finish -p 0.1 -m "0.1"
 ```
+
+#### Summarizing shell script
+```
+export RELEASE_VERSION=0.1
+
+git flow release start $RELEASE_VERSION
+mvn versions:set -DgenerateBackupPoms=false -DnewVersion=$RELEASE_VERSION
+git commit -a -m "Prepare release $RELEASE_VERSION"
+git checkout develop
+git merge -s ours release/$RELEASE_VERSION
+
+git checkout release/$RELEASE_VERSION
+mvn clean deploy -U -Prelease
+
+git push origin release/$RELEASE_VERSION
+git flow release finish -p $RELEASE_VERSION -m "$RELEASE_VERSION"
+```
