@@ -91,7 +91,7 @@ git push origin release/0.1
 Perform a release to staging repository
 ```
 git checkout release/0.1
-mvn clean deploy -U -Prelease
+mvn clean deploy -U -Prelease,github.packages
 ```
 
 Note, if the release fails you are more than welcome to make fixes on the release branch! Those changes will get merged back to develop when closing the release.  Then simply rerun the command.
@@ -118,7 +118,7 @@ git checkout develop
 git merge -s ours release/$RELEASE_VERSION
 
 git checkout release/$RELEASE_VERSION
-mvn clean deploy -U -Prelease
+mvn clean deploy -U -Prelease,github.packages
 
 git push origin release/$RELEASE_VERSION
 git flow release finish -p $RELEASE_VERSION -m "$RELEASE_VERSION"
